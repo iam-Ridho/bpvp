@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 export default function NavLink({ href, children }) {
   const pathname = usePathname();
 
-  const aktif = pathname === href || (href !== "/" && pathname.startsWith(`${href}`));
+  const aktif = pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
 
   return (
     <Link

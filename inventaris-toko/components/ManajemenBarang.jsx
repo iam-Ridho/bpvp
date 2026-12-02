@@ -15,6 +15,8 @@ import TabelData from "./TabelData";
 import LabelStok from "./LabelStok";
 import Paginasi from "./Paginasi";
 import Tombol from "./Tombol";
+import Link from "next/link";
+import { NAMA_TOKO } from "@/lib/toko";
 
 const KUERI_AWAL = { kata: "", kategori: "", urut: "nama-naik", halaman: 1 };
 
@@ -31,7 +33,7 @@ export default function ManajemenBarang({ barangAwal }) {
   const hasil = applyQuery(daftar, { ...query, kata: pauseWord });
 
   useEffect(() => {
-    document.title = `Inventaris (${daftar.length}) barang`;
+    document.title = `Barang (${daftar.length}) - ${NAMA_TOKO}`;
   }, [daftar.length]);
 
   const changeQuery = (update) => setQuery((lama) => ({ ...lama, ...update, halaman: 1 }));
@@ -63,7 +65,14 @@ export default function ManajemenBarang({ barangAwal }) {
 
   const kolom = [
     { kunci: "kode", judul: "Kode" },
-    { kunci: "nama", judul: "Nama Barang" },
+    { 
+      kunci: "nama", judul: "Nama Barang",
+      tampil: (b) => (
+        <Link href={`/barang/${b.id}`} className="font-medium text-teal-700 hover:underline">
+        {b.nama}
+        </Link>
+      ) 
+    },
     { kunci: "kategori", judul: "Kategori" },
     { kunci: "harga", judul: "Harga", rataKanan: true, tampil: (b) => formatRupiah(b.harga) },
     { kunci: "stok", judul: "Stok", tampil: (b) => <LabelStok stok={b.stok} /> },
